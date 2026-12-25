@@ -1,4 +1,4 @@
-Inner Voice - Minimal Point-and-Click Visual Novel
+Deadly sins - Minimal Point-and-Click Visual Novel
 ==================================================
 
 How to Run
