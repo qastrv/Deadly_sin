@@ -1,4 +1,4 @@
-Deadly sins - Minimal Point-and-Click Visual Novel
+Deadly Sin - Minimal Point-and-Click Visual Novel
 ==================================================
 
 How to Run

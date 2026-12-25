@@ -1,8 +1,8 @@
 // Set DEV_MODE to true only while adjusting hotspot positions (shows dashed guides + Shift+Click coords)
 const DEV_MODE = false;
-const SAVE_KEY = "inner_voice_save_v2";
-const LANG_KEY = "inner_voice_lang";
-const AUDIO_SETTINGS_KEY = "inner_voice_audio_settings";
+const SAVE_KEY = "deadly_sin_save_v2";
+const LANG_KEY = "deadly_sin_lang";
+const AUDIO_SETTINGS_KEY = "deadly_sin_audio_settings";
 
 if (DEV_MODE) document.body.classList.add("dev-mode");
 
@@ -16,8 +16,8 @@ const DOOR_CLOSEUP_IMAGE = "images/door_closeup.png";       // Close-up of the d
 // Bilingual text table (EN = original, AR = witty/sarcastic Arabic adaptation)
 const TEXT = {
   en: {
-    pageTitle: "Inner Voice",
-    titleHeading: "Inner Voice",
+    pageTitle: "Deadly Sin",
+    titleHeading: "Deadly Sin",
     btnStart: "New Game",
     btnTitleLoad: "Load Save",
     touchMenuAria: "Open menu",
@@ -242,8 +242,8 @@ const TEXT = {
   },
 
   ar: {
-    pageTitle: "صوت في راسك",
-    titleHeading: "صوت في راسك",
+    pageTitle: "Deadly Sin",
+    titleHeading: "Deadly Sin",
     btnStart: "بداية جديدة",
     btnTitleLoad: "كمّل من آخر حفظ",
     touchMenuAria: "افتح القائمة",
