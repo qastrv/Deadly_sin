@@ -1,1 +1,17 @@
+Artwork folder for Inner Voice:
 
+- room.png             (Included: widened 16:9 white ceiling background)
+- bedroom_ceiling.png  (Add your own 16:9 bedroom ceiling image here — shown after waking up)
+- bedroom.png          (Add your own 16:9 bedroom image here — pillow, blanket, clock scene)
+- skull_head.png       (Default / neutral / tied Skull Head portrait — transparent PNG recommended)
+
+Optional sin-specific Skull Head portraits (loaded automatically when that sin strictly leads):
+- skull_pride.png
+- skull_greed.png
+- skull_lust.png
+- skull_envy.png
+- skull_gluttony.png
+- skull_wrath.png
+- skull_sloth.png
+
+If a sin-specific image is missing, the game silently falls back to skull_head.png.
