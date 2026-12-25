@@ -878,3 +878,55 @@ button,
   border-color: rgba(255, 95, 95, 0.5);
   color: #ff9a9a;
 }
+
+/* Intro notice card shown after clicking New Game */
+#intro-notice {
+  background: #060609;
+  z-index: 11;
+}
+
+.notice-card {
+  width: min(520px, 86%);
+  padding: 2rem 1.8rem;
+  background: #121218;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.05rem;
+  text-align: center;
+}
+
+.notice-card h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  letter-spacing: 0.03em;
+  color: #f4f4f6;
+}
+
+.notice-card p {
+  font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+  line-height: 1.7;
+  color: #d0d0dc;
+}
+
+html[dir="rtl"] .notice-card h2 {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .notice-card p {
+  line-height: 1.9;
+}
+
+#btn-notice-start {
+  min-width: 140px;
+  background: #f2f2f5;
+  color: #121218;
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+#btn-notice-start:hover {
+  background: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.28);
+}
