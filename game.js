@@ -20,6 +20,9 @@ const TEXT = {
     titleHeading: "Deadly Sin",
     btnStart: "New Game",
     btnTitleLoad: "Load Save",
+    noticeHeading: "Before You Begin",
+    noticeBody: "Your choices and decisions will shape the path of the game and the reactions around you. At times, clicking the same object or spot more than once can reveal different responses. For the full experience, explore freely. If you are playing on a laptop or computer, press Z at any time to open the menu and settings.",
+    btnNoticeStart: "Begin",
     touchMenuAria: "Open menu",
     skullAlt: "Skull Head",
     menuHeading: "Menu",
@@ -246,6 +249,9 @@ const TEXT = {
     titleHeading: "Deadly Sin",
     btnStart: "بداية جديدة",
     btnTitleLoad: "كمّل من آخر حفظ",
+    noticeHeading: "قبل أن تبدأ",
+    noticeBody: "قراراتك وخياراتك ستؤثر على مسار اللعبة وتُشكّل ردّات الفعل من حولك. في بعض الأحيان يمكنك الضغط على نفس المكان أو الشيء أكثر من مرة لتحصل على ردود مختلفة. لتخوض تجربة كاملة، استكشف كل شيء بحرية. إذا كنت تلعب على اللابتوب أو الكمبيوتر، اضغط حرف Z في أي وقت لفتح القائمة والإعدادات.",
+    btnNoticeStart: "ابدأ",
     touchMenuAria: "افتح القائمة",
     skullAlt: "الجمجمة",
     menuHeading: "القائمة",
@@ -315,7 +321,7 @@ const TEXT = {
     },
 
     // Scene intro lines
-    roomIntro: "سقف أبيض، وزنة خفيفة ما تسكت. خذ راحتك… وافتح عيونك زين.",
+    roomIntro: "سقف أبيض، وزنة خفيف. خذ راحتك… وافتح عيونك زين.",
     bedroomIntro: "سقف تعرفه زين. غرفة هادية. يمكن صدق رجعت.",
     exploringBedroom: "تشيل البطانية وتقعد. جاء وقت تتلفت حولك وتفهم وش اللي صاير.",
     alreadyExploring: "ترى قمت خلاص. لف وتفقد الغرفة.",
@@ -334,7 +340,7 @@ const TEXT = {
 
     // Lamp / closing eyes
     lamp1: "نور يعمي العين ويمسح الزوايا. لو تطالع فيه زيادة بتبدأ تشك حتى في نظرك.",
-    lamp2: "لو تدقق تسمع لها ونة خفيفة… واحد شادّ هالذراع فوق كأنه خايف السقف يهرب.",
+    lamp2: "لو تدقق تسمع لها ونة خفيفة… واحد شادّ هالذراع فوق كأنه خايف السقف يطيح.",
     lamp3: "لسه شغالة وتفقع العين. ترى الرمش ما يطفيها، لا تشدها.",
     closeEyesQuestion: "وش رأيك… تغمّض عيونك شوي وتريّح؟",
     keepEyesOpenReply: "على راحتك يا عنيد. النور مو رايح مكان.",
@@ -349,7 +355,7 @@ const TEXT = {
     cantEscapeReality: "أشوف إنك تقوم أحسن لك. مو معقول بتهرب من واقعك طول العمر يا بطل.",
 
     // Bedroom exploration objects
-    pillowNormal: "مو مصدق إنك كنت نايم عليها… هذي تحتاج غسيل بموية نار.",
+    pillowNormal: "مو مصدق إنك كنت نايم عليها… هذي تحتاج تنظيف مكثف.",
     pillowLazy: "يمكن شكلها لك عليه، بس بصراحة؟ تؤدي الغرض وتنومك زي العسل.",
     blanketNormal: "هذي يا دوب تغطي نية… ما تدفي شي.",
     blanketLazy: "ماشية أمورها… مو أفخم نومة بالعالم، بس تقدر تسحب عليها وتمشي الليلة.",
@@ -372,7 +378,7 @@ const TEXT = {
     box3: "لسه تطالعها بنظرة الأمل؟ ترى لو تطالعها للصبح ما بتفتح، لا تتوقع مني سر جديد.",
     box4: "خلاص، قفلنا السالفة.",
 
-    pipe1: "مواسير حديد باردة محاوطة النور. شغل نظيف، لا تهريب ولا صدأ… أحسن من شوارعنا.",
+    pipe1: "مواسير حديد باردة محاوطة النور. شغل نظيف، لا تهريب ولا صدأ….",
     pipe2: "مرتبة السقف على الأقل. بس لو تتبعها كثير بتلقاها تدور على نفسها… زي قراراتك.",
     pipe4: "إيه كمّل تنغز فيها، يمكن تطلع لك كنز. يا ابن الحلال هذي مواسير، ما عندي لك خبرية جديدة.",
     pipe5: "يكفي عاد.",
@@ -434,7 +440,7 @@ const TEXT = {
     unknownDidntMean: "...لم يكن قصدي.",
     roomReturnSkull: "للأسف… كنت أظن أن هذا مجرد حلم وأننا عدنا إلى الواقع، ولكن اتضح أن العكس هو الصحيح… هذا هو واقعنا الآن.",
     roomReturnWrath1: "تبّاااااً!!",
-    roomReturnWrath2: "لا أدري ما الذي يجري هنا بحق السماء، لكني ضقت ذرعاً بهذا التخبّط بين الحقيقة والوهم… لم أعد أعرف ما هو الواقع وما هو الحلم!",
+    roomReturnWrath2: "لا أدري ما الذي يجري هنا، لكني ضقت ذرعاً بهذا التخبّط بين الحقيقة والوهم… لم أعد أعرف ما هو الواقع وما هو الحلم!",
     roomReturnPride: "الحمد لله أن تلك الغرفة وكل ما فيها كانت مجرد حلم. لا أستطيع تخيّل أن أعيش في مكانٍ بائس كهذا.",
 
     // Sin-specific secondary reactions (Ramen, Pillow, Blanket, Door)
@@ -867,6 +873,9 @@ function addSin(sinKey, amount = 1) {
   bagHeading.textContent = t("bagHeading");
   btnBagClose.textContent = t("bagClose");
   sceneBackBtn.textContent = t("sceneBack");
+  document.getElementById("notice-heading").textContent = t("noticeHeading");
+  document.getElementById("notice-body").textContent = t("noticeBody");
+  document.getElementById("btn-notice-start").textContent = t("btnNoticeStart");
   document.getElementById("btn-settings").textContent = t("btnSettings");
   document.getElementById("settings-heading").textContent = t("settingsHeading");
   document.getElementById("label-master-volume").textContent = t("labelMasterVolume");
@@ -2766,7 +2775,7 @@ function showMenuSinsView() {
 }
 
 function togglePauseMenu() {
-  if (!titleScreen.classList.contains("hidden")) return;
+  if (!titleScreen.classList.contains("hidden") || !introNotice.classList.contains("hidden")) return;
   closeBagOverlay();
   menuStatus.textContent = "";
   showMenuMainView();
@@ -2852,11 +2861,22 @@ document.getElementById("btn-sins").addEventListener("click", showMenuSinsView);
 document.getElementById("btn-sins-back").addEventListener("click", showMenuMainView);
 
 // Title screen buttons
+const introNotice = document.getElementById("intro-notice");
+
 document.getElementById("btn-start").addEventListener("click", () => {
+  ensureAudioContext();
+  playSfx("uiClick");
   titleStatus.textContent = "";
   state = createDefaultState();
-  titleScreen.classList.add("hidden");
   closeBagOverlay();
+  titleScreen.classList.add("hidden");
+  introNotice.classList.remove("hidden");
+});
+
+document.getElementById("btn-notice-start").addEventListener("click", () => {
+  ensureAudioContext();
+  playSfx("uiClick");
+  introNotice.classList.add("hidden");
   goToScene(state.sceneId);
   updateBagButtonVisibility();
 });
