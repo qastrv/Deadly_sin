@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Inner Voice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <!-- Title Screen -->
+      <section id="title-screen" class="overlay">
+        <div id="lang-switch" class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-en" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" id="lang-ar" class="lang-btn" data-lang="ar">AR</button>
+        </div>
+
+        <h1 id="title-heading">Inner Voice</h1>
+        <button id="btn-start">New Game</button>
+        <button id="btn-title-load">Load Save</button>
+        <p id="title-status" class="status-msg"></p>
+      </section>
+
+      <!-- Static 16:9 Scene Background + Invisible Hotspots -->
+      <img id="scene-bg" alt="" />
+      <div id="door-surround-mask" aria-hidden="true"></div>
+      <div id="hotspots-layer"></div>
+
+      <!-- Full Blackout Layer (eyes closed / waking transition) -->
+      <div id="blackout-layer" aria-hidden="true"></div>
+
+      <!-- White light + blinking eyelid wake-up layers (used when returning to room) -->
+      <div id="white-flash-layer" aria-hidden="true"></div>
+      <div id="eyelid-layer" aria-hidden="true">
+        <div class="eyelid eyelid-top"></div>
+        <div class="eyelid eyelid-bottom"></div>
+      </div>
+
+      <!-- Top-left Pocket / Inventory button (shown during active gameplay) -->
+      <button id="bag-btn" class="hidden" type="button" aria-label="Pocket">
+        <svg class="bag-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 4h14a2 2 0 0 1 2 2v7.5c0 1.4-.6 2.7-1.6 3.6l-6.1 4.4a2.2 2.2 0 0 1-2.6 0l-6.1-4.4A4.8 4.8 0 0 1 3 13.5V6a2 2 0 0 1 2-2zm1 3v1.5h12V7H6z" fill="currentColor"/>
+        </svg>
+        <span id="bag-label">Pocket</span>
+        <span id="bag-count" class="bag-count hidden">0</span>
+      </button>
+
+      <!-- Subtle back button shown only in close-up scenes (e.g. door_closeup) -->
+      <button id="scene-back-btn" class="hidden" type="button">Back</button>
+
+      <!-- Navigation arrow between bedroom and bedroom_s2 -->
+      <button id="scene-nav-btn" class="hidden" type="button" aria-label="Switch side">&#8594;</button>
+
+      <!-- Hidden on desktop; shown only on touch devices -->
+      <button id="touch-menu-btn" aria-label="Open menu">&#9776;</button>
+
+      <!-- Minimal Dialogue Box with Skull Head Portrait -->
+      <div id="dialogue-box" class="hidden">
+        <div id="skull-portrait-wrap" class="hidden">
+          <img id="skull-portrait" alt="Skull Head" />
+        </div>
+        <div id="dialogue-content">
+          <div id="speaker-name" class="hidden"></div>
+          <p id="dialogue-text"></p>
+          <div id="dialogue-actions"></div>
+        </div>
+      </div>
+
+      <!-- Inventory / Bag Overlay -->
+      <section id="bag-overlay" class="overlay hidden">
+        <div class="menu-card">
+          <div class="menu-view">
+            <h2 id="bag-heading">Pocket</h2>
+            <ul id="bag-list" class="bag-list"></ul>
+            <p id="bag-empty" class="status-msg bag-empty hidden"></p>
+            <button id="btn-bag-close" type="button">Close</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Z-Key Pause / System Menu -->
+      <section id="pause-menu" class="overlay hidden">
+        <div class="menu-card">
+          <div id="menu-main-view" class="menu-view">
+            <h2 id="menu-heading">Menu</h2>
+            <button id="btn-resume">Resume</button>
+            <button id="btn-sins">Sins</button>
+            <button id="btn-settings">Settings</button>
+            <button id="btn-save">Quick Save</button>
+            <button id="btn-load">Load Save</button>
+            <button id="btn-export">Export Save (.json)</button>
+            <label class="file-btn">
+              <span id="label-import">Import Save</span>
+              <input type="file" id="input-import" accept=".json" hidden />
+            </label>
+            <button id="btn-exit" class="danger">Exit to Title</button>
+            <p id="menu-status" class="status-msg"></p>
+          </div>
+
+          <div id="menu-sins-view" class="menu-view hidden">
+            <h2 id="sins-heading">Sins</h2>
+            <ul id="sins-list" class="sins-list"></ul>
+            <button id="btn-sins-back">Back</button>
+          </div>
+
+          <div id="menu-settings-view" class="menu-view hidden">
+            <h2 id="settings-heading">Settings</h2>
+            <div class="setting-row">
+              <div class="setting-header">
+                <label id="label-master-volume" for="input-volume">Sound Volume</label>
+                <span id="volume-value" class="setting-value">70%</span>
+              </div>
+              <input type="range" id="input-volume" class="volume-slider" min="0" max="100" step="5" value="70" />
+            </div>
+            <div class="setting-row">
+              <div class="setting-header">
+                <label id="label-sfx-volume" for="input-sfx-volume">Effects</label>
+                <span id="sfx-volume-value" class="setting-value">80%</span>
+              </div>
+              <input type="range" id="input-sfx-volume" class="volume-slider" min="0" max="100" step="5" value="80" />
+            </div>
+            <div class="setting-row">
+              <div class="setting-header">
+                <label id="label-amb-volume" for="input-amb-volume">Ambience</label>
+                <span id="amb-volume-value" class="setting-value">55%</span>
+              </div>
+              <input type="range" id="input-amb-volume" class="volume-slider" min="0" max="100" step="5" value="55" />
+            </div>
+            <button type="button" id="btn-toggle-mute">Mute All</button>
+            <button type="button" id="btn-settings-test">Test Sound</button>
+            <button type="button" id="btn-settings-back">Back</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

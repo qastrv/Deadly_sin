@@ -1,0 +1,880 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #08080a;
+  color: #f1f1f1;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+/* Fixed 16:9 stage keeps hotspots locked onto the artwork on any screen size */
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #141418;
+  overflow: hidden;
+  border: 1px solid #222;
+}
+
+#scene-bg {
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: cover;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Brief glare feedback only after clicking the surgical lamp */
+#scene-bg.lamp-flash {
+  animation: lampFlash 0.35s ease-out;
+}
+
+@keyframes lampFlash {
+  0%   { filter: brightness(1.38) contrast(1.06); }
+  100% { filter: brightness(1) contrast(1); }
+}
+
+#hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Pure black overlay when the player closes their eyes */
+#blackout-layer {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.9s ease-in-out;
+}
+
+#blackout-layer.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Slightly slower fade when waking up into the bedroom ceiling */
+#blackout-layer.waking {
+  transition: opacity 1.4s ease-in-out;
+}
+
+#blackout-layer.instant {
+  transition: none;
+}
+
+/* Completely invisible hotspots with NO cursor change or hover hint */
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  padding: 0;
+  outline: none;
+  cursor: default;
+  color: transparent;
+}
+
+.hotspot.circle {
+  border-radius: 50%;
+}
+
+/* No hover glow, no border, no tooltip — player searches on their own */
+.hotspot:hover,
+.hotspot:focus {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Optional developer guide — only visible if DEV_MODE is set to true in game.js */
+body.dev-mode .hotspot {
+  border: 2px dashed rgba(220, 60, 40, 0.85);
+  background: rgba(220, 60, 40, 0.14);
+  color: #b52010;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: crosshair;
+}
+
+/* Exact SVG polygon hotspots (e.g. bedroom pillow, blanket, clock) */
+.hotspots-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hotspot-poly {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+  cursor: default;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body.dev-mode .hotspot-poly {
+  fill: rgba(220, 60, 40, 0.18);
+  stroke: rgba(220, 60, 40, 0.9);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.1 0.7;
+  cursor: crosshair;
+}
+
+/* Minimal dialogue box anchored cleanly at the bottom */
+#dialogue-box {
+  position: absolute;
+  bottom: 2.5%;
+  left: 4%;
+  right: 4%;
+  min-height: 15.5%;
+  padding: 0.85rem 1.2rem;
+  background: rgba(10, 10, 14, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+/* Seamless full-black presentation once eyes are closed */
+#dialogue-box.blackout-mode {
+  top: 0;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  min-height: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  backdrop-filter: none;
+  justify-content: center;
+  cursor: default;
+}
+
+#dialogue-box.blackout-mode #dialogue-content {
+  flex: 0 1 auto;
+}
+
+#dialogue-box.blackout-mode #dialogue-text {
+  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
+  letter-spacing: 0.04em;
+  color: #f4f4f6;
+}
+
+#skull-portrait-wrap {
+  flex: 0 0 auto;
+  width: clamp(58px, 8.8vw, 104px);
+  height: clamp(58px, 8.8vw, 104px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+#dialogue-box.blackout-mode #skull-portrait-wrap {
+  width: clamp(72px, 11vw, 132px);
+  height: clamp(72px, 11vw, 132px);
+}
+
+#skull-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+#dialogue-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+#speaker-name {
+  font-size: 0.82rem;
+  color: #d6d6de;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#dialogue-text {
+  font-size: clamp(0.95rem, 1.65vw, 1.15rem);
+  line-height: 1.55;
+  color: #f4f4f6;
+}
+
+#dialogue-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+#dialogue-actions button,
+.overlay button,
+.file-btn {
+  padding: 0.45rem 1rem;
+  background: #1f1f27;
+  color: #f1f1f1;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 7px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#dialogue-actions button:hover,
+.overlay button:hover,
+.file-btn:hover {
+  background: #30303d;
+}
+
+/* Sin-gated choice buttons colored dynamically from SIN_DEFINITIONS in game.js */
+#dialogue-actions button.sin-choice {
+  background: var(--sin-bg, rgba(43, 125, 233, 0.72));
+  border-color: var(--sin-border, #5ea7ff);
+  color: var(--sin-text, #f2f7ff);
+  box-shadow: 0 0 10px var(--sin-glow, rgba(43, 125, 233, 0.25));
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+#dialogue-actions button.sin-choice:hover {
+  background: var(--sin-bg-hover, rgba(43, 125, 233, 0.90));
+  border-color: var(--sin-border-hover, #8bc2ff);
+  box-shadow: 0 0 14px var(--sin-glow-hover, rgba(43, 125, 233, 0.42));
+}
+
+/* Explicit white choice button (e.g. "Continue exploring" beside a sin-colored option) */
+#dialogue-actions button.choice-white {
+  background: #f2f2f5;
+  color: #121218;
+  border-color: #ffffff;
+}
+
+#dialogue-actions button.choice-white:hover {
+  background: #ffffff;
+  color: #08080c;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.28);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 6, 9, 0.88);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.overlay h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.menu-card {
+  width: min(340px, 85%);
+  padding: 1.6rem;
+  background: #14141a;
+  border: 1px solid #30303d;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.menu-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sins-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.sin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.8rem;
+  background: #1b1b23;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  font-size: 0.94rem;
+}
+
+.sin-label {
+  color: #dcdce4;
+  letter-spacing: 0.02em;
+}
+
+.sin-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #7d7d8e;
+}
+
+.sin-row.nonzero {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.sin-row.nonzero .sin-value {
+  color: #f4f4f6;
+}
+
+.file-btn {
+  display: block;
+}
+
+button.danger {
+  border-color: rgba(255, 95, 95, 0.45);
+  color: #ff9a9a;
+}
+
+.status-msg {
+  min-height: 1.2rem;
+  font-size: 0.85rem;
+  color: #9de2a5;
+}
+
+#touch-menu-btn {
+  display: none;
+  position: absolute;
+  top: 3%;
+  right: 2.5%;
+  z-index: 5;
+  background: rgba(15, 15, 20, 0.7);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Touch devices don't have a keyboard Z key, so show a small menu icon */
+@media (hover: none) {
+  #touch-menu-btn {
+    display: block;
+  }
+}
+
+/* Top-left EN / AR language switch on the New Game / Title screen (stays pinned left even in RTL) */
+.lang-switch {
+  position: absolute;
+  top: 3.5%;
+  left: 2.8%;
+  right: auto;
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(20, 20, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  z-index: 12;
+}
+
+.lang-switch .lang-btn {
+  padding: 0.3rem 0.72rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(241, 241, 241, 0.65);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-switch .lang-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.lang-switch .lang-btn.active {
+  background: #f2f2f5;
+  color: #121218;
+}
+
+/* Arabic typography tuning */
+html[dir="rtl"] body {
+  font-family: "Segoe UI", Tahoma, "Arabic Typesetting", Arial, system-ui, sans-serif;
+}
+
+html[dir="rtl"] .overlay h1,
+html[dir="rtl"] #dialogue-box.blackout-mode #dialogue-text,
+html[dir="rtl"] #speaker-name,
+html[dir="rtl"] .sin-label {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] #dialogue-text {
+  line-height: 1.75;
+}
+
+/* Mobile & touch friendliness */
+html,
+body {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#app {
+  height: 100dvh;
+}
+
+#stage {
+  width: min(100vw, calc(100dvh * 16 / 9));
+  touch-action: manipulation;
+}
+
+button,
+.hotspot,
+.file-btn,
+#dialogue-box {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Comfortable tap targets on touch screens without changing desktop look */
+@media (pointer: coarse), (hover: none) {
+  #touch-menu-btn {
+    display: block;
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #dialogue-actions button,
+  .overlay button,
+  .file-btn {
+    min-height: 40px;
+    padding: 0.5rem 1.05rem;
+  }
+
+  .lang-switch .lang-btn {
+    min-height: 36px;
+    min-width: 44px;
+    padding: 0.32rem 0.8rem;
+  }
+}
+
+/* Compact dialogue sizing on narrow phone screens */
+@media (max-width: 720px) {
+  #dialogue-box {
+    bottom: 2%;
+    left: 2.5%;
+    right: 2.5%;
+    padding: 0.6rem 0.8rem;
+    gap: 0.65rem;
+  }
+
+  #dialogue-text {
+    font-size: clamp(0.84rem, 3.1vw, 1rem);
+    line-height: 1.5;
+  }
+
+  #dialogue-actions {
+    gap: 0.45rem;
+  }
+
+  #dialogue-actions button {
+    font-size: 0.84rem;
+    min-height: 36px;
+    padding: 0.4rem 0.78rem;
+  }
+
+  .menu-card {
+    max-height: 92%;
+    overflow-y: auto;
+    padding: 1.1rem;
+  }
+}
+
+/* Top-left Inventory / Bag button (pinned left even in RTL) */
+#bag-btn {
+  position: absolute;
+  top: 3%;
+  left: 2.5%;
+  right: auto;
+  direction: ltr;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: rgba(15, 15, 20, 0.78);
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.36rem 0.8rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#bag-btn:hover {
+  background: rgba(38, 38, 50, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+#bag-btn .bag-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.bag-count {
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.32rem;
+  border-radius: 999px;
+  background: #f2f2f5;
+  color: #121218;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bag-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.3rem 0 0.5rem;
+}
+
+.bag-item-btn {
+  width: 100%;
+  text-align: center;
+  padding: 0.55rem 0.9rem;
+  background: #1b1b23;
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.bag-item-btn:hover {
+  background: #2c2c38;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.bag-empty {
+  color: #9a9aac;
+  margin: 0.3rem 0;
+}
+
+@media (pointer: coarse), (hover: none) {
+  #bag-btn {
+    min-height: 40px;
+    padding: 0.42rem 0.9rem;
+  }
+}
+
+/* Subtle back button for close-up scenes (e.g. door_closeup) */
+#scene-back-btn {
+  position: absolute;
+  top: 3%;
+  right: 2.5%;
+  z-index: 5;
+  background: rgba(15, 15, 20, 0.78);
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.36rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#scene-back-btn:hover {
+  background: rgba(38, 38, 50, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (hover: none), (pointer: coarse) {
+  #scene-back-btn {
+    right: 11%;
+    min-height: 40px;
+  }
+}
+
+/* Door zoom transition: everything around the door fades to black, then camera zooms into the door */
+#scene-bg {
+  transform-origin: 50.5% 54.5%;
+  will-change: transform;
+}
+
+#scene-bg.door-zooming {
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.48);
+}
+
+#scene-bg.door-zoom-instant {
+  transition: none;
+  transform: scale(1.48);
+}
+
+#door-surround-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease-in-out;
+  /* Keeps the center door cutout (x: 40%–61%, y: 20%–88%) visible while turning everything around it pure dark */
+  background:
+    linear-gradient(to right, #06080c 0%, #06080c 40%, transparent 40%, transparent 61.1%, #06080c 61.1%, #06080c 100%),
+    linear-gradient(to bottom, #06080c 0%, #06080c 20.2%, transparent 20.2%, transparent 88.2%, #06080c 88.2%, #06080c 100%);
+}
+
+#door-surround-mask.active {
+  opacity: 1;
+}
+
+#door-surround-mask.zoomed {
+  transition: opacity 0.65s ease-in-out, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50.5% 54.5%;
+  transform: scale(1.48);
+}
+
+#door-surround-mask.instant {
+  transition: none;
+}
+
+/* White surgical light glare & blinking eyelid wake-up effect */
+#white-flash-layer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #eef5f8 48%, #dce7ec 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.55s ease-in-out;
+}
+
+#white-flash-layer.bright {
+  opacity: 0.94;
+}
+
+#eyelid-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  display: none;
+}
+
+#eyelid-layer.active {
+  display: block;
+}
+
+#eyelid-layer .eyelid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 54%;
+  background: #000000;
+  transition: transform 0.36s cubic-bezier(0.35, 0, 0.25, 1);
+  will-change: transform;
+}
+
+#eyelid-layer .eyelid-top {
+  top: 0;
+  transform: translateY(-102%);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.75);
+}
+
+#eyelid-layer .eyelid-bottom {
+  bottom: 0;
+  transform: translateY(102%);
+  box-shadow: 0 -18px 32px rgba(0, 0, 0, 0.75);
+}
+
+/* Closed completely */
+#eyelid-layer.closed .eyelid-top,
+#eyelid-layer.closed .eyelid-bottom {
+  transform: translateY(0%);
+}
+
+/* Half-open drowsy squint */
+#eyelid-layer.half .eyelid-top {
+  transform: translateY(-48%);
+}
+#eyelid-layer.half .eyelid-bottom {
+  transform: translateY(48%);
+}
+
+/* Almost open */
+#eyelid-layer.wide .eyelid-top {
+  transform: translateY(-82%);
+}
+#eyelid-layer.wide .eyelid-bottom {
+  transform: translateY(82%);
+}
+
+/* Fully open */
+#eyelid-layer.open .eyelid-top {
+  transform: translateY(-105%);
+}
+#eyelid-layer.open .eyelid-bottom {
+  transform: translateY(105%);
+}
+
+#eyelid-layer.instant .eyelid {
+  transition: none;
+}
+
+/* Slight waking blur that clears as the eyes stay open */
+#scene-bg.waking-blur {
+  filter: blur(4px) brightness(1.22);
+  transition: filter 1.1s ease-out;
+}
+
+#scene-bg.waking-clear {
+  filter: blur(0px) brightness(1);
+  transition: filter 1.1s ease-out;
+}
+
+/* Subtle arrow navigation button between bedroom and bedroom_s2 */
+#scene-nav-btn {
+  position: absolute;
+  top: 3%;
+  right: 2.5%;
+  left: auto;
+  direction: ltr;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: rgba(15, 15, 20, 0.78);
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.36rem 0.85rem;
+  min-width: 44px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#scene-nav-btn:hover {
+  background: rgba(38, 38, 50, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (hover: none), (pointer: coarse) {
+  #scene-nav-btn {
+    right: 11%;
+    min-height: 40px;
+  }
+}
+
+/* Optional sin-colored dialogue text (applied ONLY to specific sin-flavored lines) */
+#dialogue-text.sin-text-sloth {
+  color: #7cc0ff;
+}
+
+#dialogue-text.sin-text-pride {
+  color: #cca1f5;
+}
+
+#dialogue-text.sin-text-wrath {
+  color: #ff7e7e;
+}
+
+/* Audio settings sliders inside Pause Menu */
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  background: #1b1b23;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  text-align: start;
+}
+
+.setting-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: #dcdce4;
+}
+
+.setting-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #f4f4f6;
+}
+
+.volume-slider {
+  width: 100%;
+  accent-color: #d6d6e2;
+  cursor: pointer;
+}
+
+#btn-toggle-mute.muted {
+  border-color: rgba(255, 95, 95, 0.5);
+  color: #ff9a9a;
+}
