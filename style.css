@@ -697,6 +697,32 @@ button,
   transition: none;
 }
 
+/* White asylum corridor door cutout + zoom (full_room -> white_door_closeup) */
+#scene-bg.full-door-zooming {
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 45.3%;
+  transform: scale(3.55);
+}
+
+#scene-bg.full-door-zoom-instant {
+  transition: none;
+  transform-origin: 50% 45.3%;
+  transform: scale(3.55);
+}
+
+#door-surround-mask.full-door-mask {
+  /* Keeps the far white door cutout (x: 46.3%–53.7%, y: 34.3%–56.3%) visible while everything around it turns pure black */
+  background:
+    linear-gradient(to right, #06080c 0%, #06080c 46.3%, transparent 46.3%, transparent 53.7%, #06080c 53.7%, #06080c 100%),
+    linear-gradient(to bottom, #06080c 0%, #06080c 34.3%, transparent 34.3%, transparent 56.3%, #06080c 56.3%, #06080c 100%);
+}
+
+#door-surround-mask.full-door-mask.zoomed {
+  transition: opacity 0.65s ease-in-out, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 45.3%;
+  transform: scale(3.55);
+}
+
 /* White surgical light glare & blinking eyelid wake-up effect */
 #white-flash-layer {
   position: absolute;

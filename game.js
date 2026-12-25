@@ -12,6 +12,8 @@ const BEDROOM_CEILING_IMAGE = "images/bedroom_ceiling.png"; // Add your 16:9 bed
 const BEDROOM_IMAGE = "images/bedroom.png";                 // Add your 16:9 bedroom exploration image here
 const BEDROOM_S2_IMAGE = "images/bedroom_s2.jpeg";          // Side 2: door, drawers, ramen
 const DOOR_CLOSEUP_IMAGE = "images/door_closeup.png";       // Close-up of the door
+const FULL_ROOM_IMAGE = "images/full_room.jpg";             // Narrow white asylum corridor with far white door
+const WHITE_DOOR_CLOSEUP_IMAGE = "images/white_door_closeup.png"; // Close-up of the far white door
 
 // Bilingual text table (EN = original, AR = witty/sarcastic Arabic adaptation)
 const TEXT = {
@@ -212,7 +214,32 @@ const TEXT = {
     roomReturnSkull: "Unfortunately… I thought all of that was just a dream, and that we had finally returned to reality. It turns out the opposite is true… this is our reality now.",
     roomReturnWrath1: "FAAAAAAACK!!",
     roomReturnWrath2: "I don't know what the fuck is happening, but I'm getting sick of this mess between reality and fantasy… I can't even tell what's real anymore.",
+    unknownFinalLine: "You're finally awake… There's no need to worry, we'll be done soon. Just be ready for the next stage.",
     roomReturnPride: "Thank God that room and everything in it was just a dream. I couldn't possibly imagine living in a place that miserable.",
+
+    // Skull Head urging player to find the source of the unknown voice
+    findVoiceNeutral: "Let's get up and find where that voice came from.",
+    findVoicePride: "No one gets to speak to me like that. Get up—we're finding the source of that voice and putting an end to it.",
+    findVoiceWrath: "Who the hell does this bastard think he is? Get up right now—we're hunting down that damn voice!",
+    findVoiceSloth: "Ugh… I really don't have the energy for this, but we won't get any peace until we know who's talking. Let's get up and find that voice.",
+
+    // Full room (white asylum corridor) & white door close-up
+    fullRoomWall: "Just walls.",
+    fullRoomCeiling: "Just a ceiling.",
+    whiteDoorCloseupIntro: "A cold white door… a small glass window and a quiet handle.",
+    whiteDoorWindow: "I can't see anything… just pure darkness on the other side.",
+    whiteDoorHandleAskNeutral: "Should I open the door?",
+    whiteDoorHandleOpenNeutral: "…Let's see.",
+    whiteDoorHandleRefuseNeutral: "Not yet.",
+    whiteDoorHandleAskPride: "Do you think I'd hesitate in front of a pathetic door like this? Should I open it and see who's hiding behind it?",
+    whiteDoorHandleOpenPride: "Finally… let's see who dared challenge me.",
+    whiteDoorHandleRefusePride: "Fine. I'll give them a few more seconds… before I open this door.",
+    whiteDoorHandleAskWrath: "I'll rip this door off its hinges if I have to. Should I open it right now?",
+    whiteDoorHandleOpenWrath: "Get ready… whoever the hell is behind this door!",
+    whiteDoorHandleRefuseWrath: "Damn it… fine, I'll hold back for one more second.",
+    whiteDoorHandleAskSloth: "Everything feels so heavy… should I really open this door, or just stay here a little longer?",
+    whiteDoorHandleOpenSloth: "Alright… let's just open it and get this over with.",
+    whiteDoorHandleRefuseSloth: "That's easier… I'll just wait a bit.",
 
     // Sin-specific secondary reactions (Ramen, Pillow, Blanket, Door)
     navToBedAria: "Go to bed side",
@@ -441,7 +468,32 @@ const TEXT = {
     roomReturnSkull: "للأسف… كنت أظن أن هذا مجرد حلم وأننا عدنا إلى الواقع، ولكن اتضح أن العكس هو الصحيح… هذا هو واقعنا الآن.",
     roomReturnWrath1: "تبّاااااً!!",
     roomReturnWrath2: "لا أدري ما الذي يجري هنا بحق السماء، لكني ضقت ذرعاً بهذا التخبّط بين الحقيقة والوهم… لم أعد أعرف ما هو الواقع وما هو الحلم!",
+    unknownFinalLine: "أخيراً استيقظت… لا داعي للقلق، سوف ننتهي قريباً. كن مستعداً للمرحلة القادمة فقط.",
     roomReturnPride: "الحمد لله أن تلك الغرفة وكل ما فيها كانت مجرد حلم. لا أستطيع تخيّل أن أعيش في مكانٍ بائس كهذا.",
+
+    // Skull Head urging player to find the source of the unknown voice
+    findVoiceNeutral: "خلينا نقوم نبحث عن مصدر هذا الصوت.",
+    findVoicePride: "مستحيل أن أسمح لأحدٍ أن يتحدث معي بهذه الطريقة. انهض حالاً… لنبحث عن مصدر هذا الصوت ونضع له حداً.",
+    findVoiceWrath: "من يظن نفسه هذا الوغد؟ انهض فوراً… لنبحث عن مصدر هذا الصوت اللعين!",
+    findVoiceSloth: "آه… ما لي حيل، بس يبدو أننا لن نرتاح قبل أن نعرف من يتكلم. خلينا نقوم نبحث عن مصدر هذا الصوت.",
+
+    // Full room (white asylum corridor) & white door close-up
+    fullRoomWall: "مجرد جدران.",
+    fullRoomCeiling: "مجرد سقف.",
+    whiteDoorCloseupIntro: "باب أبيض بارد… نافذة زجاجية صغيرة ومقبض صامت.",
+    whiteDoorWindow: "لا أستطيع رؤية شيء… مجرد سوادٍ تام في الجهة الأخرى.",
+    whiteDoorHandleAskNeutral: "هل أفتح الباب؟",
+    whiteDoorHandleOpenNeutral: "…لنجرّب.",
+    whiteDoorHandleRefuseNeutral: "ليس الآن.",
+    whiteDoorHandleAskPride: "أتظن أنني سأتردد أمام بابٍ تافه كهذا؟ هل أفتحه الآن وأرى من يختبئ خلفه؟",
+    whiteDoorHandleOpenPride: "أخيراً… لنرَ من تجرأ على تحدّيّ.",
+    whiteDoorHandleRefusePride: "حسناً، سأمنحه بضع ثوانٍ أخرى… قبل أن أفتح هذا الباب.",
+    whiteDoorHandleAskWrath: "سأحطم هذا الباب إن لم يُفتح! هل أفتحه الآن؟",
+    whiteDoorHandleOpenWrath: "استعد… أياً كنت خلف هذا الباب!",
+    whiteDoorHandleRefuseWrath: "تباً… حسناً، سأتمالك نفسي لحظة أخرى فقط.",
+    whiteDoorHandleAskSloth: "أشعر بثقلٍ شديد… هل أفتح هذا الباب حقاً؟ أم أبقى هنا قليلاً؟",
+    whiteDoorHandleOpenSloth: "حسناً… فلنفتح الباب وننهِ هذا الأمر.",
+    whiteDoorHandleRefuseSloth: "مريح أكثر هكذا… سأنتظر قليلاً.",
 
     // Sin-specific secondary reactions (Ramen, Pillow, Blanket, Door)
     navToBedAria: "العودة إلى جهة السرير",
@@ -756,6 +808,73 @@ const scenes = {
     speakerPortrait: SKULL_HEAD_IMAGE,
     speaker: "",
     introKey: "roomReturnSkull",
+    hotspots: []
+  },
+
+  // Narrow white tiled asylum corridor (images/full_room.jpg)
+  full_room: {
+    bg: FULL_ROOM_IMAGE,
+    fallbackBg: "#d9e1e6",
+    speakerPortrait: SKULL_HEAD_IMAGE,
+    speaker: "",
+    introKey: "",
+    hotspots: [
+      {
+        labelKey: "fullRoomCeiling",
+        polygon: [[24.5, 0], [75.5, 0], [58.1, 29.9], [41.9, 29.9]],
+        onClick: () => inspectFullRoomCeiling()
+      },
+      {
+        labelKey: "fullRoomWall",
+        polygon: [[0, 0], [24.5, 0], [41.9, 29.9], [41.9, 56.2], [11.0, 100.0], [0, 100.0]],
+        onClick: () => inspectFullRoomWall()
+      },
+      {
+        labelKey: "fullRoomWall",
+        polygon: [[75.5, 0], [100.0, 0], [100.0, 100.0], [89.0, 100.0], [58.1, 56.2], [58.1, 29.9]],
+        onClick: () => inspectFullRoomWall()
+      },
+      {
+        labelKey: "fullRoomWall",
+        polygon: [[41.9, 29.9], [58.1, 29.9], [58.1, 56.2], [41.9, 56.2]],
+        onClick: () => inspectFullRoomWall()
+      },
+      {
+        labelKey: "door",
+        polygon: [[46.3, 34.3], [53.7, 34.3], [53.7, 56.3], [46.3, 56.3]],
+        onClick: () => enterWhiteDoorCloseup()
+      }
+    ]
+  },
+
+  // Close-up of the far white steel door
+  white_door_closeup: {
+    bg: WHITE_DOOR_CLOSEUP_IMAGE,
+    fallbackBg: "#06080c",
+    speakerPortrait: SKULL_HEAD_IMAGE,
+    speaker: "",
+    introKey: "whiteDoorCloseupIntro",
+    hotspots: [
+      {
+        labelKey: "whiteDoorWindow",
+        polygon: [[43.2, 23.0], [56.8, 23.0], [56.8, 39.3], [43.2, 39.3]],
+        onClick: () => inspectWhiteDoorWindow()
+      },
+      {
+        labelKey: "doorknob",
+        polygon: [[56.5, 46.8], [61.2, 46.8], [61.2, 62.2], [56.5, 62.2]],
+        onClick: () => inspectWhiteDoorHandle()
+      }
+    ]
+  },
+
+  // Pure black screen after opening the white corridor door
+  white_door_blackout: {
+    bg: "",
+    fallbackBg: "#000000",
+    speakerPortrait: "",
+    speaker: "",
+    introKey: "",
     hotspots: []
   }
 };
@@ -1078,8 +1197,12 @@ function updateBagCount() {
 
 function updateBagButtonVisibility() {
   const inGame = titleScreen.classList.contains("hidden");
-  bagBtn.classList.toggle("hidden", !inGame || state.sceneId === "door_blackout");
-  sceneBackBtn.classList.toggle("hidden", !inGame || state.sceneId !== "door_closeup" || Boolean(state.flags.doorOpened));
+  bagBtn.classList.toggle("hidden", !inGame || state.sceneId === "door_blackout" || state.sceneId === "white_door_blackout");
+  const showBackBtn =
+    inGame &&
+    ((state.sceneId === "door_closeup" && !state.flags.doorOpened) ||
+      (state.sceneId === "white_door_closeup" && !state.flags.whiteDoorOpened));
+  sceneBackBtn.classList.toggle("hidden", !showBackBtn);
 
   const showNav = inGame && (state.sceneId === "bedroom" || state.sceneId === "bedroom_s2");
   sceneNavBtn.classList.toggle("hidden", !showNav);
@@ -1141,6 +1264,8 @@ sceneBackBtn.addEventListener("click", (e) => {
   e.stopPropagation();
   if (state.sceneId === "door_closeup") {
     returnToBedroomSide2();
+  } else if (state.sceneId === "white_door_closeup") {
+    returnToFullRoom();
   }
 });
 
@@ -1263,10 +1388,10 @@ function cancelSequence() {
 
 function resetDoorZoomUI() {
   doorSurroundMask.classList.add("instant");
-  doorSurroundMask.classList.remove("active", "zoomed");
+  doorSurroundMask.classList.remove("active", "zoomed", "full-door-mask");
   void doorSurroundMask.offsetWidth;
   doorSurroundMask.classList.remove("instant");
-  sceneBg.classList.remove("door-zooming", "door-zoom-instant", "waking-blur", "waking-clear");
+  sceneBg.classList.remove("door-zooming", "door-zoom-instant", "full-door-zooming", "full-door-zoom-instant", "waking-blur", "waking-clear");
   whiteFlashLayer.classList.remove("bright");
   eyelidLayer.classList.remove("active", "closed", "half", "wide", "open", "instant");
 }
@@ -2145,24 +2270,276 @@ function hideSkullPortraitNow() {
   skullImg.removeAttribute("src");
 }
 
+function showUnknownFinalDialogue() {
+  if (state.sceneId !== "room_return") return;
+  // Hide Skull Head portrait and show Unknown voice speaking right inside the room
+  hideSkullPortraitNow();
+  speakerName.textContent = t("unknownSpeaker");
+  speakerName.classList.remove("hidden");
+  showDialogue(
+    t("unknownFinalLine"),
+    [{ label: t("choiceContinue"), onClick: () => showSkullFindVoiceDialogue() }],
+    { onAdvance: () => showSkullFindVoiceDialogue() }
+  );
+}
+
+function showSkullFindVoiceDialogue() {
+  if (state.sceneId !== "room_return") return;
+  // Restore Skull Head portrait and hide the Unknown speaker label
+  speakerName.textContent = "";
+  speakerName.classList.add("hidden");
+  refreshSkullPortrait();
+
+  const dominant = getDominantSin()?.key || null;
+  let textKey = "findVoiceNeutral";
+  let sinColor = null;
+  if (dominant === "pride") {
+    textKey = "findVoicePride";
+    sinColor = "pride";
+  } else if (dominant === "wrath") {
+    textKey = "findVoiceWrath";
+    sinColor = "wrath";
+  } else if (dominant === "sloth") {
+    textKey = "findVoiceSloth";
+    sinColor = "sloth";
+  }
+
+  showDialogue(
+    t(textKey),
+    [{ label: t("choiceContinue"), onClick: () => enterFullRoom() }],
+    { sin: sinColor, onAdvance: () => enterFullRoom() }
+  );
+}
+
+async function enterFullRoom() {
+  cancelSequence();
+  closeBagOverlay();
+  const token = seqToken;
+  lockDialogueHide = true;
+
+  dialogueBox.classList.add("hidden");
+  dialogueActions.innerHTML = "";
+  dialogueText.textContent = "";
+  speakerName.textContent = "";
+  speakerName.classList.add("hidden");
+  hotspotsLayer.innerHTML = "";
+
+  blackoutLayer.classList.remove("instant", "waking");
+  blackoutLayer.classList.add("active");
+  if (!(await waitMs(480, token))) return;
+
+  state.sceneId = "full_room";
+  state.flags.whiteDoorOpened = false;
+  startAmbienceForScene("full_room");
+  const roomScene = scenes.full_room;
+  stage.style.background = roomScene.fallbackBg;
+  setImageSource(sceneBg, roomScene.bg);
+  resetDoorZoomUI();
+  refreshSkullPortrait();
+  renderSceneHotspots(roomScene);
+  updateBagButtonVisibility();
+
+  if (!(await waitMs(150, token))) return;
+  blackoutLayer.classList.add("waking");
+  blackoutLayer.classList.remove("active");
+  if (!(await waitMs(750, token))) return;
+  blackoutLayer.classList.remove("waking");
+  lockDialogueHide = false;
+}
+
+function inspectFullRoomWall() {
+  if (state.sceneId !== "full_room" || lockDialogueHide) return;
+  showDialogue(t("fullRoomWall"));
+}
+
+function inspectFullRoomCeiling() {
+  if (state.sceneId !== "full_room" || lockDialogueHide) return;
+  showDialogue(t("fullRoomCeiling"));
+}
+
+async function enterWhiteDoorCloseup() {
+  if (state.sceneId !== "full_room" || lockDialogueHide) return;
+
+  cancelSequence();
+  closeBagOverlay();
+  const token = seqToken;
+  lockDialogueHide = true;
+
+  dialogueBox.classList.add("hidden");
+  dialogueActions.innerHTML = "";
+  dialogueText.textContent = "";
+  hotspotsLayer.innerHTML = "";
+
+  // Step 1: Everything around the far white door fades to pure black + footsteps sound
+  playSfx("footsteps");
+  doorSurroundMask.classList.remove("instant", "zoomed");
+  doorSurroundMask.classList.add("full-door-mask", "active");
+  if (!(await waitMs(650, token))) return;
+
+  // Step 2: Smoothly zoom straight into the white door as the player approaches
+  doorSurroundMask.classList.add("zoomed");
+  sceneBg.classList.remove("full-door-zoom-instant");
+  void sceneBg.offsetWidth;
+  sceneBg.classList.add("full-door-zooming");
+  if (!(await waitMs(1280, token))) return;
+
+  // Step 3: Swap seamlessly into the close-up white door image
+  state.sceneId = "white_door_closeup";
+  startAmbienceForScene("white_door_closeup");
+  const wdScene = scenes.white_door_closeup;
+  stage.style.background = wdScene.fallbackBg;
+  setImageSource(sceneBg, wdScene.bg);
+  resetDoorZoomUI();
+  refreshSkullPortrait();
+  renderSceneHotspots(wdScene);
+  updateBagButtonVisibility();
+  lockDialogueHide = false;
+
+  if (wdScene.introKey) {
+    showDialogue(t(wdScene.introKey));
+  }
+}
+
+async function returnToFullRoom() {
+  if (state.sceneId !== "white_door_closeup" || lockDialogueHide) return;
+
+  cancelSequence();
+  closeBagOverlay();
+  const token = seqToken;
+  lockDialogueHide = true;
+
+  dialogueBox.classList.add("hidden");
+  dialogueActions.innerHTML = "";
+  dialogueText.textContent = "";
+  hotspotsLayer.innerHTML = "";
+
+  blackoutLayer.classList.remove("instant", "waking");
+  blackoutLayer.classList.add("active");
+  if (!(await waitMs(500, token))) return;
+
+  state.sceneId = "full_room";
+  startAmbienceForScene("full_room");
+  const roomScene = scenes.full_room;
+  stage.style.background = roomScene.fallbackBg;
+  setImageSource(sceneBg, roomScene.bg);
+  resetDoorZoomUI();
+  refreshSkullPortrait();
+  renderSceneHotspots(roomScene);
+  updateBagButtonVisibility();
+
+  if (!(await waitMs(140, token))) return;
+  blackoutLayer.classList.add("waking");
+  blackoutLayer.classList.remove("active");
+  if (!(await waitMs(750, token))) return;
+  blackoutLayer.classList.remove("waking");
+  lockDialogueHide = false;
+}
+
+function inspectWhiteDoorWindow() {
+  if (state.sceneId !== "white_door_closeup" || lockDialogueHide) return;
+  showDialogue(t("whiteDoorWindow"));
+}
+
+function inspectWhiteDoorHandle() {
+  if (state.sceneId !== "white_door_closeup" || lockDialogueHide) return;
+
+  const dominant = getDominantSin()?.key || null;
+  let askKey = "whiteDoorHandleAskNeutral";
+  let openKey = "whiteDoorHandleOpenNeutral";
+  let refuseKey = "whiteDoorHandleRefuseNeutral";
+  let sinColor = null;
+
+  if (dominant === "pride") {
+    askKey = "whiteDoorHandleAskPride";
+    openKey = "whiteDoorHandleOpenPride";
+    refuseKey = "whiteDoorHandleRefusePride";
+    sinColor = "pride";
+  } else if (dominant === "wrath") {
+    askKey = "whiteDoorHandleAskWrath";
+    openKey = "whiteDoorHandleOpenWrath";
+    refuseKey = "whiteDoorHandleRefuseWrath";
+    sinColor = "wrath";
+  } else if (dominant === "sloth") {
+    askKey = "whiteDoorHandleAskSloth";
+    openKey = "whiteDoorHandleOpenSloth";
+    refuseKey = "whiteDoorHandleRefuseSloth";
+    sinColor = "sloth";
+  }
+
+  showDialogue(
+    t(askKey),
+    [
+      {
+        label: t("choiceYes"),
+        onClick: () => enterWhiteDoorBlackout(t(openKey), sinColor)
+      },
+      {
+        label: t("choiceNo"),
+        onClick: () => showDialogue(t(refuseKey), [], { sin: sinColor })
+      }
+    ],
+    { sin: sinColor }
+  );
+}
+
+async function enterWhiteDoorBlackout(openingLine, sinColor = null) {
+  cancelSequence();
+  closeBagOverlay();
+  const token = seqToken;
+  lockDialogueHide = true;
+  state.flags.whiteDoorOpened = true;
+  updateBagButtonVisibility();
+  hotspotsLayer.innerHTML = "";
+
+  playSfx("doorCreak");
+  dialogueActions.innerHTML = "";
+  showDialogue(openingLine, [], { sin: sinColor });
+  if (!(await waitMs(1150, token))) return;
+
+  blackoutLayer.classList.remove("instant", "waking");
+  blackoutLayer.classList.add("active");
+  if (!(await waitMs(950, token))) return;
+
+  state.sceneId = "white_door_blackout";
+  startAmbienceForScene("white_door_blackout");
+  stage.style.background = "#000000";
+  setImageSource(sceneBg, "");
+  resetDoorZoomUI();
+  hideSkullPortraitNow();
+  dialogueBox.classList.add("hidden");
+  dialogueActions.innerHTML = "";
+  dialogueText.textContent = "";
+  updateBagButtonVisibility();
+}
+
 function showRoomReturnDialogue(returnScene) {
   const dominantReturn = getDominantSin()?.key || null;
+  const nextBtn = [{ label: t("choiceContinue"), onClick: () => showUnknownFinalDialogue() }];
+
   if (dominantReturn === "wrath") {
+    const showWrath2 = () => {
+      showDialogue(t("roomReturnWrath2"), nextBtn, {
+        sin: "wrath",
+        onAdvance: () => showUnknownFinalDialogue()
+      });
+    };
     showDialogue(
       t("roomReturnWrath1"),
-      [{ label: t("choiceContinue"), onClick: () => showDialogue(t("roomReturnWrath2"), [], { sin: "wrath" }) }],
-      {
-        sin: "wrath",
-        onAdvance: () => showDialogue(t("roomReturnWrath2"), [], { sin: "wrath" })
-      }
+      [{ label: t("choiceContinue"), onClick: showWrath2 }],
+      { sin: "wrath", onAdvance: showWrath2 }
     );
   } else if (dominantReturn === "pride") {
-    showDialogue(t("roomReturnPride"), [], { sin: "pride" });
+    showDialogue(t("roomReturnPride"), nextBtn, {
+      sin: "pride",
+      onAdvance: () => showUnknownFinalDialogue()
+    });
   } else if (returnScene && returnScene.introKey) {
     // Sloth and neutral both use the original white line
-    showDialogue(t(returnScene.introKey));
+    showDialogue(t(returnScene.introKey), nextBtn, {
+      onAdvance: () => showUnknownFinalDialogue()
+    });
   } else {
-    dialogueBox.classList.add("hidden");
+    showUnknownFinalDialogue();
   }
 }
 
@@ -3079,8 +3456,8 @@ function startAmbienceForScene(sceneId) {
   if (!ctx) return;
 
   let mode = "bedroom";
-  if (sceneId === "room" || sceneId === "room_return") mode = "room";
-  else if (sceneId === "blackout" || sceneId === "door_blackout") mode = "blackout";
+  if (sceneId === "room" || sceneId === "room_return" || sceneId === "full_room" || sceneId === "white_door_closeup") mode = "room";
+  else if (sceneId === "blackout" || sceneId === "door_blackout" || sceneId === "white_door_blackout") mode = "blackout";
   else mode = "bedroom";
 
   if (mode === currentAmbMode) return;
